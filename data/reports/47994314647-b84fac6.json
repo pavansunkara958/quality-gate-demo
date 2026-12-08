@@ -1,0 +1,42 @@
+{
+  "id": "47994314647-b84fac6",
+  "sha": "b84fac672309f79d474e8744bdb7ecca52c5d61a",
+  "short_sha": "b84fac6",
+  "actor": "pavansunkara958",
+  "branch": "main",
+  "event": "pull_request",
+  "pr": "5",
+  "timestamp": "2026-12-08T05:27:01+00:00",
+  "gate": "REJECTED",
+  "reasons": [
+    "1 CRITICAL/HIGH security vulnerability finding(s)"
+  ],
+  "counts": {
+    "secret": 0,
+    "vulnerability": 1,
+    "bug": 0,
+    "CRITICAL": 1,
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "LOW": 0
+  },
+  "total": 1,
+  "files_scanned": 1,
+  "llm_status": "ok",
+  "run_url": "https://github.com/pavansunkara958/quality-gate-demo/actions/runs/47994314647",
+  "dashboard_url": "https://pavansunkara958.github.io/quality-gate-demo/",
+  "findings": [
+    {
+      "category": "vulnerability",
+      "severity": "CRITICAL",
+      "file": "users.py",
+      "line": 5,
+      "title": "SQL injection via string concatenation",
+      "snippet": "return conn.execute(\"SELECT * FROM users WHERE name = '\" + name + \"'\").fetchall()",
+      "explanation": "The user-supplied `name` argument is concatenated directly into the SQL statement. An attacker who controls `name` can alter the query, e.g. name=\"' OR '1'='1' --\" returns all users, and payloads like \"'; DROP TABLE users; --\" can modify or destroy data depending on how the connection is used.",
+      "fix": "Use a parameterized query instead of string concatenation: return conn.execute(\"SELECT * FROM users WHERE name = ?\", (name,)).fetchall()",
+      "source": "llm",
+      "id": 1
+    }
+  ]
+}
