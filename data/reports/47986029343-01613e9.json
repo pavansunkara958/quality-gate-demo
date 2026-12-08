@@ -1,0 +1,27 @@
+{
+  "id": "47986029343-01613e9",
+  "sha": "01613e96ddfd1537bc48d7188ef2e223e0f94359",
+  "short_sha": "01613e9",
+  "actor": "pavansunkara958",
+  "branch": "main",
+  "event": "pull_request",
+  "pr": "3",
+  "timestamp": "2026-12-08T04:22:37+00:00",
+  "gate": "PASSED",
+  "reasons": [],
+  "counts": {
+    "secret": 0,
+    "vulnerability": 0,
+    "bug": 0,
+    "CRITICAL": 0,
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "LOW": 0
+  },
+  "total": 0,
+  "files_scanned": 1,
+  "llm_status": "error: Shade LLM failed for scanner/scan.py: HTTP Error 401: Unauthorized",
+  "run_url": "https://github.com/pavansunkara958/quality-gate-demo/actions/runs/47986029343",
+  "dashboard_url": "https://pavansunkara958.github.io/quality-gate-demo/",
+  "findings": []
+}
