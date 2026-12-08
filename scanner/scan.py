@@ -166,7 +166,9 @@ def call_llm(path, body):
         try:
             req = urllib.request.Request(
                 os.environ["SHADE_API_URL"], data=payload,
-                headers={"Authorization": f"Bearer {os.environ['SHADE_API_KEY']}",
+                headers={"X-SharedLLM-Key": os.environ["SHADE_API_KEY"],
+                         "Authorization": f"Bearer {os.environ['SHADE_API_KEY']}",
+                         "User-Agent": "quality-gate-scanner/1.0",
                          "Content-Type": "application/json"})
             with urllib.request.urlopen(req, timeout=90) as resp:
                 content = json.load(resp)["choices"][0]["message"]["content"]
