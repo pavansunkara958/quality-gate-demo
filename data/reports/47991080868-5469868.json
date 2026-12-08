@@ -1,0 +1,27 @@
+{
+  "id": "47991080868-5469868",
+  "sha": "5469868389810b1a740e7c85ed1636ab78e49147",
+  "short_sha": "5469868",
+  "actor": "pavansunkara958",
+  "branch": "main",
+  "event": "push",
+  "pr": "",
+  "timestamp": "2026-12-08T05:02:20+00:00",
+  "gate": "PASSED",
+  "reasons": [],
+  "counts": {
+    "secret": 0,
+    "vulnerability": 0,
+    "bug": 0,
+    "CRITICAL": 0,
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "LOW": 0
+  },
+  "total": 0,
+  "files_scanned": 1,
+  "llm_status": "ok",
+  "run_url": "https://github.com/pavansunkara958/quality-gate-demo/actions/runs/47991080868",
+  "dashboard_url": "https://pavansunkara958.github.io/quality-gate-demo/",
+  "findings": []
+}
