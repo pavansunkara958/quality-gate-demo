@@ -1,5 +1,27 @@
 [
  {
+  "id": "47991113181-fff6b34",
+  "sha": "fff6b3459ceb5b70d96be88b48a90389da161da0",
+  "short_sha": "fff6b34",
+  "actor": "pavansunkara958",
+  "branch": "main",
+  "event": "pull_request",
+  "pr": "5",
+  "timestamp": "2026-12-08T05:02:41+00:00",
+  "gate": "REJECTED",
+  "counts": {
+   "secret": 0,
+   "vulnerability": 1,
+   "bug": 0,
+   "CRITICAL": 1,
+   "HIGH": 0,
+   "MEDIUM": 0,
+   "LOW": 0
+  },
+  "total": 1,
+  "run_url": "https://github.com/pavansunkara958/quality-gate-demo/actions/runs/47991113181"
+ },
+ {
   "id": "47991080868-5469868",
   "sha": "5469868389810b1a740e7c85ed1636ab78e49147",
   "short_sha": "5469868",
