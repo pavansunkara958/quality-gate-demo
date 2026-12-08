@@ -1,0 +1,42 @@
+{
+  "id": "47990730224-7b720d2",
+  "sha": "7b720d2b429ef5dcebaa2b0d1068c4539c6e191a",
+  "short_sha": "7b720d2",
+  "actor": "pavansunkara958",
+  "branch": "main",
+  "event": "pull_request",
+  "pr": "5",
+  "timestamp": "2026-12-08T04:59:48+00:00",
+  "gate": "REJECTED",
+  "reasons": [
+    "1 CRITICAL/HIGH security vulnerability finding(s)"
+  ],
+  "counts": {
+    "secret": 0,
+    "vulnerability": 1,
+    "bug": 0,
+    "CRITICAL": 1,
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "LOW": 0
+  },
+  "total": 1,
+  "files_scanned": 1,
+  "llm_status": "ok",
+  "run_url": "https://github.com/pavansunkara958/quality-gate-demo/actions/runs/47990730224",
+  "dashboard_url": "https://pavansunkara958.github.io/quality-gate-demo/",
+  "findings": [
+    {
+      "category": "vulnerability",
+      "severity": "CRITICAL",
+      "file": "users.py",
+      "line": 5,
+      "title": "SQL injection via string concatenation",
+      "snippet": "return conn.execute(\"SELECT * FROM users WHERE name = '\" + name + \"'\").fetchall()",
+      "explanation": "The name argument is concatenated directly into the SQL string. A caller-supplied value such as ' OR '1'='1 can alter the query and return or manipulate rows beyond the intended user.",
+      "fix": "return conn.execute(\"SELECT * FROM users WHERE name = ?\", (name,)).fetchall()",
+      "source": "llm",
+      "id": 1
+    }
+  ]
+}
