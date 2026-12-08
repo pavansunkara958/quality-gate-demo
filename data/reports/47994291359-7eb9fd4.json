@@ -1,0 +1,40 @@
+{
+  "id": "47994291359-7eb9fd4",
+  "sha": "7eb9fd4236a39fdc2e3aeb2bda48ea5ae54b9567",
+  "short_sha": "7eb9fd4",
+  "actor": "pavansunkara958",
+  "branch": "main",
+  "event": "push",
+  "pr": "",
+  "timestamp": "2026-12-08T05:29:11+00:00",
+  "gate": "PASSED",
+  "reasons": [],
+  "counts": {
+    "secret": 0,
+    "vulnerability": 0,
+    "bug": 1,
+    "CRITICAL": 0,
+    "HIGH": 0,
+    "MEDIUM": 1,
+    "LOW": 0
+  },
+  "total": 1,
+  "files_scanned": 1,
+  "llm_status": "ok",
+  "run_url": "https://github.com/pavansunkara958/quality-gate-demo/actions/runs/47994291359",
+  "dashboard_url": "https://pavansunkara958.github.io/quality-gate-demo/",
+  "findings": [
+    {
+      "category": "bug",
+      "severity": "MEDIUM",
+      "file": "scanner/scan.py",
+      "line": 199,
+      "title": "Default model ID changed with suspicious '~' prefix",
+      "snippet": "\"model\": os.environ.get(\"SHADE_MODEL\") or \"~z-ai/glm-flash-latest\",",
+      "explanation": "The fallback model identifier was changed from \"z-ai/glm-flash-latest\" to \"~z-ai/glm-flash-latest\". Nothing else in the change (streaming support, timeout) suggests the gateway's model naming changed, so the '~' looks like an accidental keystroke. If the SharedLLM gateway does not define a '~'-prefixed alias, every request built from this default is rejected with a model-not-found error; read_llm_text surfaces it as 'provider error', the retry loop exhausts, and all scans fail. Because this is the default path (no SHADE_MODEL set), it silently breaks the whole scanning feature.",
+      "fix": "Revert to the known-good identifier: \"model\": os.environ.get(\"SHADE_MODEL\") or \"z-ai/glm-flash-latest\", \u2014 or, if '~' is an intentional gateway alias (e.g. canary/latest routing), confirm it against the gateway's model list and note it in a comment so it is not mistaken for a typo.",
+      "source": "llm",
+      "id": 1
+    }
+  ]
+}
