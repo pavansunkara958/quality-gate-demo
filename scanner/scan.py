@@ -154,10 +154,52 @@ def scan_secrets(files):
     return out
 
 
+def read_llm_text(resp):
+    """Return the assistant text from a streamed (SSE) or plain JSON chat completion.
+
+    Streaming is requested because the SharedLLM gateway returns an empty body for
+    some models on non-streamed calls. Reasoning deltas are ignored; only content is kept.
+    """
+    raw = resp.read().decode("utf-8", "replace")
+    parts, streamed = [], False
+    for line in raw.splitlines():
+        line = line.strip()
+        if not line.startswith("data:"):
+            continue
+        streamed = True
+        chunk = line[5:].strip()
+        if not chunk or chunk == "[DONE]":
+            continue
+        try:
+            obj = json.loads(chunk)
+        except ValueError:
+            continue
+        if obj.get("error"):
+            raise RuntimeError(f"provider error: {obj['error']}")
+        for choice in obj.get("choices") or []:
+            piece = (choice.get("delta") or {}).get("content") or (choice.get("message") or {}).get("content")
+            if piece:
+                parts.append(piece)
+    if streamed:
+        text = "".join(parts)
+    else:
+        if not raw.strip():
+            raise RuntimeError("empty response body")
+        obj = json.loads(raw)
+        if obj.get("error"):
+            raise RuntimeError(f"provider error: {obj['error']}")
+        text = obj["choices"][0]["message"]["content"] or ""
+    if not text.strip():
+        raise RuntimeError("model returned no content")
+    return text
+
+
 def call_llm(path, body):
     payload = json.dumps({
-        "model": os.environ.get("SHADE_MODEL") or "z-ai/glm-flash-latest",
+        "model": os.environ.get("SHADE_MODEL") or "~z-ai/glm-flash-latest",
         "temperature": 0,
+        "stream": True,
+        "max_tokens": int(os.environ.get("SHADE_MAX_TOKENS") or 8000),
         "messages": [{"role": "system", "content": SYSTEM_PROMPT},
                      {"role": "user", "content": f"File: {path}\n\n{body}"}],
     }).encode()
@@ -169,8 +211,8 @@ def call_llm(path, body):
                 headers={"X-SharedLLM-Key": os.environ["SHADE_API_KEY"],
                          "User-Agent": "quality-gate-scanner/1.0",
                          "Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=90) as resp:
-                content = json.load(resp)["choices"][0]["message"]["content"]
+            with urllib.request.urlopen(req, timeout=180) as resp:
+                content = read_llm_text(resp)
             return json.loads(re.search(r"\{.*\}", content, re.S).group(0)).get("findings", [])
         except Exception as exc:  # network error, bad status, malformed JSON
             last = exc
